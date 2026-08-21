@@ -31,6 +31,40 @@ This document outlines steps to reproduce a proof-of-concept using OpenBMC on th
 ### Block Diagram
 <img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/3f48f707-6124-4490-850f-bcf68b511ba4" />
 
+## Build
+
+The following steps are referenced from the [ARM FVP PoC README](https://gitlab.arm.com/server_management/PoCs/fvp-poc/-/blob/main/README.md?ref_type=heads#build) and were verified on a clean Ubuntu 22.04 environment.
+
+```
+# setup docker
+sudo apt-get update
+sudo apt-get install docker.io
+sudo chmod 666 /var/run/docker.sock
+newgrp docker
+
+# add group once up command fail and relogin
+sudo usermod -aG docker <user>
+docker ps
+
+# setup personal git config
+git config --global user.name "<your name>"
+git config --global user.email "<yourmail>@axiado.com"
+
+# prepare fvp-poc env
+sudo apt install -y gawk diffstat chrpath lz4 pv xterm sshpass socat inotify-tools python-is-python3 retry python3-pip
+sudo pip3 install pyseria
+
+# build fvp-poc
+git clone https://gitlab.arm.com/server_management/PoCs/fvp-poc.git
+cd fvp-poc/
+./build.sh setup
+cd host/container-scripts
+./container.sh build
+cd ../..
+./build.sh build bmcfvp
+```
+
+
 ---
 
 ## UART Configuration
@@ -81,6 +115,9 @@ This proof-of-concept utilizes TUN/TAP virtual network devices. You need to inst
 This command installs additional packages on the host machine, the user is expected to have sufficient privileges to run the command on the host machine. See details in https://neoverse-reference-design.docs.arm.com/en/latest/user_guides/getting_started.html?highlight=tap#enable-network-for-fvp-s-optional
 
 ```bash
+# confirm detected USB Network
+$> lsusb -d 1d6b:0103
+
 # Host Dependencies
 $> sudo apt update
 $> sudo apt install qemu-kvm libvirt-daemon-system iproute2
@@ -118,6 +155,8 @@ $> sudo ip link set dev "$NIC" master "$BR"
 # Verify bridge and link status
 $> ip addr show "$BR"
 $> bridge link
+
+# 
 ```
 
 ---
