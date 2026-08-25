@@ -87,10 +87,10 @@ sudo udevadm trigger
 
 > **Note 2**: The following two figures show the details of the UART configuration.
 
-**Figure 1**
+#### Figure 1 
 <img width="2000" height="650" alt="image" src="https://github.com/user-attachments/assets/dd009ca6-d287-4f7a-bbbd-035a497d2e4e" />
 
-**Figure 2**
+#### Figure 2
 <img width="2000" height="550" alt="ARM______FVP______HV-3______WIKI" src="https://github.com/user-attachments/assets/20beb111-2d7d-4c12-b694-774ea7c2748d" />
 
 ---
