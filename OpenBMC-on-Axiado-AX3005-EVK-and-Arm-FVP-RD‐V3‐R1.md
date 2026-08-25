@@ -75,9 +75,10 @@ cd ../..
 ## IO Configurations
 #### Figure 1 - Top view
 - **USB-NET**:  PC USB connected Type-A to Type-A (Blue cable) to BMC(J21)
+- **USB-GPIO**: FT232H adapter connected to two GPIO signals
 - **BMC Eth0**: Ethernet connection to the BMC network (White cable)
 - **USB-TTY(x3)**: Serial adapters that support automatic voltage detection for 1.8 V and 3.3 V UART interfaces
-- **USB-GPIO**: FT232H adapter connected to two GPIO signals
+
 <img alt="FVPHost+HV3" src="https://github.com/user-attachments/assets/80832747-4010-4364-8bde-957edd244bb9" />
 
 #### Figure 2 - Pins Zoom in
