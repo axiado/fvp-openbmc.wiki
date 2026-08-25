@@ -17,6 +17,11 @@ This document outlines steps to reproduce a proof-of-concept using OpenBMC on th
 
 - **Storage**: 500GB SSD
 - **Memory**: 64GB RAM
+- **UART**: 3 UART ports required, or use USB-to-TTY adapters to expand available UART interfaces  
+- **USB**: 2 USB ports required , one for USB-Net , One for FT232H
+  - 1 × USB port for USB Network (USB-Net)
+  - 1 × USB port for FT232H
+- **Ethernet**: require to access BMC network
 
 ---
 
@@ -67,7 +72,19 @@ cd ../..
 
 ---
 
-## UART Configuration
+## IO Configurations
+#### Figure 1 - Top view
+- **USB-NET**: USB Type-A to Type-A cable (Blue)
+- **BMC Eth0**: Ethernet connection to the BMC network (White)
+- **USB-TTY(x3)**: Serial adapters that support automatic voltage detection for 1.8 V and 3.3 V UART interfaces
+- **USB-GPIO**: FT232H adapter connected to two GPIO signals
+<img alt="FVPHost+HV3" src="https://github.com/user-attachments/assets/80832747-4010-4364-8bde-957edd244bb9" />
+
+#### Figure 2 - Pins Zoom in
+Note: 
+- **1.8v**: UART0(J7-1,3) , UART1(J7-5,7)  
+- **3.3v**: UART2(J7-9,11), GPIO (J82-15,17) 
+<img width="2000" height="550" alt="ARM______FVP______HV-3______WIKI" src="https://github.com/user-attachments/assets/20beb111-2d7d-4c12-b694-774ea7c2748d" />
 
 ### UART Device Mapping
 <img width="2000" height="300" alt="image" src="https://github.com/user-attachments/assets/babcd70a-746c-431c-83af-569c71499f6d" />
@@ -85,13 +102,6 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-> **Note 2**: The following two figures show the details of the UART configuration.
-
-#### Figure 1 - Overhead view
-<img alt="FVPHost+HV3" src="https://github.com/user-attachments/assets/80832747-4010-4364-8bde-957edd244bb9" />
-
-#### Figure 2 - Pins Zoom in
-<img width="2000" height="550" alt="ARM______FVP______HV-3______WIKI" src="https://github.com/user-attachments/assets/20beb111-2d7d-4c12-b694-774ea7c2748d" />
 
 ---
 
