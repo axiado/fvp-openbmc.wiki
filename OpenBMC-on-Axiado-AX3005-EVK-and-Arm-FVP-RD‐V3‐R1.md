@@ -74,17 +74,17 @@ cd ../..
 
 ## IO Configurations
 #### Figure 1 - Top view
-- **USB-NET**: USB Type-A to Type-A cable (Blue)
-- **BMC Eth0**: Ethernet connection to the BMC network (White)
+- **USB-NET**:  PC USB connected Type-A to Type-A (Blue cable) to BMC(J21)
+- **BMC Eth0**: Ethernet connection to the BMC network (White cable)
 - **USB-TTY(x3)**: Serial adapters that support automatic voltage detection for 1.8 V and 3.3 V UART interfaces
 - **USB-GPIO**: FT232H adapter connected to two GPIO signals
 <img alt="FVPHost+HV3" src="https://github.com/user-attachments/assets/80832747-4010-4364-8bde-957edd244bb9" />
 
 #### Figure 2 - Pins Zoom in
-Note: 
 - **1.8v**: UART0(J7-1,3) , UART1(J7-5,7)  
 - **3.3v**: UART2(J7-9,11), GPIO (J82-15,17) 
-<img width="2000" height="550" alt="ARM______FVP______HV-3______WIKI" src="https://github.com/user-attachments/assets/20beb111-2d7d-4c12-b694-774ea7c2748d" />
+<img alt="ARM_FVP_HV-3_ZoomIn" src="https://github.com/user-attachments/assets/b1338730-7259-43cf-a79c-fed6def38f68" />
+
 
 ### UART Device Mapping
 <img width="2000" height="300" alt="image" src="https://github.com/user-attachments/assets/babcd70a-746c-431c-83af-569c71499f6d" />
@@ -112,8 +112,8 @@ Using the FT232H breakout as a USB-to-GPIO dongle allows run.sh on the host mach
 ### GPIO Header Setting
 | Function       | Axiado AX3005 Pins | FT232H Pins |
 |----------------|--------------------|-------------|
-| Power Request  | J82, Pin 15        | AD0         |
-| Power Good     | J82, Pin 17        | AD1         |
+| Power Request  | J82, Pin 15 (3.3v) | AD0         |
+| Power Good     | J82, Pin 17 (3.3v) | AD1         |
 | Ground         | J82, Pin 29 (GND)  | GND         |
 
 ---
