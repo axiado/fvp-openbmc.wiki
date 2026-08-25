@@ -87,10 +87,10 @@ sudo udevadm trigger
 
 > **Note 2**: The following two figures show the details of the UART configuration.
 
-#### Figure 1 
+#### Figure 1 - Overhead view
 <img alt="FVPHost+HV3" src="https://github.com/user-attachments/assets/80832747-4010-4364-8bde-957edd244bb9" />
 
-#### Figure 2
+#### Figure 2 - Pins Zoom in
 <img width="2000" height="550" alt="ARM______FVP______HV-3______WIKI" src="https://github.com/user-attachments/assets/20beb111-2d7d-4c12-b694-774ea7c2748d" />
 
 ---
