@@ -56,8 +56,8 @@ git config --global user.name "<your name>"
 git config --global user.email "<yourmail>@axiado.com"
 
 # prepare fvp-poc env
-sudo apt install -y gawk diffstat chrpath lz4 pv xterm sshpass socat inotify-tools python-is-python3 retry python3-pip
-sudo pip3 install pyseria
+sudo apt install -y gawk diffstat chrpath lz4 pv xterm sshpass socat inotify-tools python-is-python3 retry python3-pip pyftdi
+sudo pip3 install pyseria pyftdi
 
 # build fvp-poc
 git clone https://gitlab.arm.com/server_management/PoCs/fvp-poc.git
