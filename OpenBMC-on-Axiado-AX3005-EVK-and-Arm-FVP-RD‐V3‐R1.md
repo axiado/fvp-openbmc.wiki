@@ -296,7 +296,11 @@ ipmitool out-of-band to OpenBMC with credentials - `root:0penBmc`
 ipmitool -I lanplus -C 17 -N 3 -p 623 -U root -P 0penBmc -H 10.106.0.115 power status
 Chassis Power is on
 ```
-
+#### sol
+```
+ipmitool -I lanplus -C 17 -N 3 -p 623 -U root -P 0penBmc -H 10.106.0.115 sol activate
+[SOL Session operational.  Use ~? for help]
+```
 ---
 
 ### FVP RD-V3-R1
