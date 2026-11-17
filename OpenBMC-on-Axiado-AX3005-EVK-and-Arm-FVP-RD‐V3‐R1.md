@@ -53,10 +53,8 @@ git checkout axiado-ax3005-fvp
 bitbake obmc-phosphor-image
 ```
 ### Redfish update
+use the pldm firmware package `axiado-flash-evk-ax3005-fvp-github.fwpkg` for Redfish update
 ```
-for the Redfish update
-use the pldm fw package `axiado-flash-evk-ax3005-fvp-github.fwpkg` for Redfish update
- 
 curl -k -u "root:0penBmc" \
      -X POST \
      -F 'UpdateFile=@${PATH_TO_FILE}/${FILE};type=application/octet-stream;filename="${FILE}"' \
