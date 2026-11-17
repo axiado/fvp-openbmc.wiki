@@ -36,7 +36,36 @@ This document outlines steps to reproduce a proof-of-concept using OpenBMC on th
 ### Block Diagram
 <img width="1000" height="500" alt="image" src="https://github.com/user-attachments/assets/3f48f707-6124-4490-850f-bcf68b511ba4" />
 
-## Build
+## Build FVP-OpenBMC
+### Requirement 
+requires 3 private repos for the AX3005 , please send the request to have the permission via the Axiado contact window
+- [caliptra_img_gen](https://github.com/axiado/caliptra_img_gen) to build Caliptra manifest bundle image to provision the 64MB SPI Flash
+- [bmc_pb](https://github.com/axiado/bmc_pb) BMC prebuilt binaries
+- [crypto](https://github.com/axiado/crypto) crypto tool may be dropped in the future
+### Steps
+ref: https://github.com/axiado/fvp-openbmc/edit/axiado-ax3005-fvp/meta-axiado-sdk/README.md
+or just following the steps
+```
+git clone https://github.com/axiado/fvp-openbmc.git
+cd fvp-openbmc
+git checkout axiado-ax3005-fvp
+. setup evk-ax3005-fvp-github
+bitbake obmc-phosphor-image
+```
+### Redfish update
+```
+for the Redfish update
+use the pldm fw package `.fwpkg` for Redfish update
+ 
+curl -k -u "root:0penBmc" \
+     -X POST \
+     -F 'UpdateFile=@${PATH_TO_FILE}/${FILE};type=application/octet-stream;filename="${FILE}"' \
+     -F 'UpdateParameters={"@Redfish.OperationApplyTime":"Immediate"}' \
+     https://${BMC_IP}/redfish/v1/UpdateService/update-multipart
+```
+
+
+## Build ARM FVP
 
 The following steps are referenced from the [ARM FVP PoC README](https://gitlab.arm.com/server_management/PoCs/fvp-poc/-/blob/main/README.md?ref_type=heads#build) and were verified on a clean Ubuntu 22.04 environment.
 
