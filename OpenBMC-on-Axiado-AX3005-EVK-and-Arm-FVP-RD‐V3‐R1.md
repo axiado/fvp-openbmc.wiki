@@ -55,7 +55,7 @@ bitbake obmc-phosphor-image
 ### Redfish update
 ```
 for the Redfish update
-use the pldm fw package `.fwpkg` for Redfish update
+use the pldm fw package `axiado-flash-evk-ax3005-fvp-github.fwpkg` for Redfish update
  
 curl -k -u "root:0penBmc" \
      -X POST \
